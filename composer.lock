@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "65fd5fdba19b7417196ac2e07a921517",
+    "content-hash": "0df12828b320904dfaded31220b986c1",
     "packages": [
         {
             "name": "2tvenom/cborencode",
@@ -25359,16 +25359,16 @@
         },
         {
             "name": "bex/behat-magento2-extension",
-            "version": "3.0.1",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tkotosz/BehatMagento2Extension.git",
-                "reference": "b9062c487d3338743a3dab946a40e96776d9f171"
+                "reference": "9ba657fdcf353035bc07ad1330555aade58d8a69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tkotosz/BehatMagento2Extension/zipball/b9062c487d3338743a3dab946a40e96776d9f171",
-                "reference": "b9062c487d3338743a3dab946a40e96776d9f171",
+                "url": "https://api.github.com/repos/tkotosz/BehatMagento2Extension/zipball/9ba657fdcf353035bc07ad1330555aade58d8a69",
+                "reference": "9ba657fdcf353035bc07ad1330555aade58d8a69",
                 "shasum": ""
             },
             "require": {
@@ -25414,9 +25414,9 @@
             ],
             "support": {
                 "issues": "https://github.com/tkotosz/BehatMagento2Extension/issues",
-                "source": "https://github.com/tkotosz/BehatMagento2Extension/tree/3.0.1"
+                "source": "https://github.com/tkotosz/BehatMagento2Extension/tree/3.1.0"
             },
-            "time": "2026-12-05T16:30:29+00:00"
+            "time": "2026-12-05T18:07:11+00:00"
         },
         {
             "name": "bitexpert/phpstan-magento",

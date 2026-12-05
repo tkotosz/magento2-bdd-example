@@ -93,10 +93,8 @@ docker compose exec console composer phpstan
 docker compose exec console composer deptrac
 ```
 
-The `domain` and `application` suites also run without the database (CI does that: see
-[.github/workflows/ci.yml](.github/workflows/ci.yml)). Without an `app/etc/env.php`, all of Magento's caches are off and
-every scenario reads the whole DI configuration again, so CI uses [.github/env.php](.github/env.php), which only turns
-the caches on.
+The `domain` and `application` suites also run without the database, and even without Magento installed (CI does that:
+see [.github/workflows/ci.yml](.github/workflows/ci.yml)).
 
 ## License
 

@@ -20,7 +20,7 @@
     },
     "require-dev": {
         "behat/behat": "^4.1",
-        "bex/behat-magento2-extension": "^3.0",
+        "bex/behat-magento2-extension": "^3.1",
         "bitexpert/phpstan-magento": "^0.45",
         "deptrac/deptrac": "^3.0",
         "phpstan/phpstan": "^2.1",

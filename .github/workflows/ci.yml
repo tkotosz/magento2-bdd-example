@@ -43,10 +43,6 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress
 
-      # Magento isn't installed in this job: this only turns its caches on (see the file)
-      - name: Turn Magento's caches on
-        run: cp .github/env.php app/etc/env.php
-
       - name: PHPStan
         run: composer phpstan
 
