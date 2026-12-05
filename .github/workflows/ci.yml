@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a new push to a branch or pull request cancels its runs that are still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The checks and the two suites that need no database: most scenarios belong at these levels
+  fast:
+    name: Static analysis, domain and application suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          extensions: bcmath, ftp, gd, intl, pdo_mysql, soap, sockets, xsl, zip
+          ini-values: memory_limit=-1
+          tools: composer:v2
+
+      - name: Cache Composer packages
+        uses: actions/cache@v6
+        with:
+          path: .composer-cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: PHPStan
+        run: composer phpstan
+
+      - name: Deptrac
+        run: composer deptrac
+
+      - name: Domain suite
+        run: vendor/bin/behat --no-interaction --format=progress --suite=domain
+
+      - name: Application suite
+        run: vendor/bin/behat --no-interaction --format=progress --suite=application
+
+  # The suites that need an installed Magento, in the docker-magento environment of docker-compose.yml
+  database:
+    name: Integration and end-to-end suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # the environment's containers run as the user with id 1000 (like most local machines)
+      - name: Let the containers write to the project
+        run: sudo chown -R 1000:1000 "$GITHUB_WORKSPACE"
+
+      - name: Start the environment
+        run: docker compose up -d --wait
+
+      - name: Install dependencies
+        run: docker compose exec -T console composer install --no-interaction --no-progress
+
+      - name: Install Magento
+        run: docker compose run --rm --entrypoint scripts/install-magento install
+
+      - name: Integration suite
+        run: docker compose exec -T console vendor/bin/behat --no-interaction --format=progress --suite=integration
+
+      - name: End-to-end suite
+        run: docker compose exec -T console vendor/bin/behat --no-interaction --format=progress --suite=endtoend

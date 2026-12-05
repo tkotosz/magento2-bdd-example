@@ -1,37 +1,43 @@
 {
-    "name": "inviqa/magento2-bdd-example",
+    "name": "tkotosz/magento2-bdd-example",
+    "description": "Example Magento 2 project tested with Behat at four levels, with bex/behat-magento2-extension",
     "type": "project",
-    "description": "Magento 2 BDD Example",
-    "license": "proprietary",
-    "require": {
-        "php": "^7.4",
-        "magento/product-community-edition": "2.4.2",
-        "tkotosz/test-area-magento2": "^1.0"
-    },
-    "require-dev": {
-        "behat/behat": "^3.8",
-        "bex/behat-magento2-extension": "^2.1",
-        "ergebnis/composer-normalize": "^2.13",
-        "php-parallel-lint/php-parallel-lint": "^1.2",
-        "phpmd/phpmd": "^2.9",
-        "phpspec/phpspec": "^7.0",
-        "phpstan/phpstan": "^0.12.78",
-        "phpunit/phpunit": "^9.5",
-        "povils/phpmnd": "dev-master",
-        "sebastian/phpcpd": "^6.0",
-        "sensiolabs-de/deptrac-shim": "^0.11.1",
-        "slevomat/coding-standard": "^6.4",
-        "squizlabs/php_codesniffer": "^3.5",
-        "vimeo/psalm": "^4.6"
-    },
+    "license": "MIT",
     "config": {
-        "bin-dir": "bin",
+        "allow-plugins": {
+            "laminas/laminas-dependency-plugin": true,
+            "magento/*": true,
+            "php-http/discovery": true
+        },
+        "preferred-install": "dist",
         "sort-packages": true
     },
-    "extra": {
-        "magento-force": "override"
+    "require": {
+        "magento/product-community-edition": "2.4.9",
+        "magento/composer-dependency-version-audit-plugin": "~0.1",
+        "magento/composer-root-update-plugin": "^2.0.4",
+        "magento/composer": "^1.10.1-beta1"
+    },
+    "require-dev": {
+        "behat/behat": "^4.1",
+        "bex/behat-magento2-extension": "^3.1",
+        "bitexpert/phpstan-magento": "^0.45",
+        "deptrac/deptrac": "^3.0",
+        "phpstan/phpstan": "^2.1",
+        "symfony/process": "^7.4"
     },
     "autoload": {
+        "exclude-from-classmap": [
+            "**/dev/**",
+            "**/update/**",
+            "**/Test/Fixture/**",
+            "**/Test/Integration/**",
+            "**/Test/Mftf/**",
+            "**/Test/Unit/**"
+        ],
+        "files": [
+            "app/etc/NonComposerComponentRegistration.php"
+        ],
         "psr-0": {
             "": [
                 "app/code/",
@@ -39,60 +45,36 @@
             ]
         },
         "psr-4": {
-            "Magento\\Framework\\": "lib/internal/Magento/Framework/",
-            "Magento\\Setup\\": "setup/src/Magento/Setup/",
             "Magento\\": "app/code/Magento/",
-            "Zend\\Mvc\\Controller\\": "setup/src/Zend/Mvc/Controller/",
-            "Inviqa\\": "src/Inviqa"
-        },
-        "files": [
-            "app/etc/NonComposerComponentRegistration.php",
-            "app/etc/InviqaNonComposerComponentRegistration.php"
-        ],
-        "exclude-from-classmap": [
-            "**/dev/**",
-            "**/update/**",
-            "**/Test/**"
-        ]
+            "Magento\\Framework\\": "lib/internal/Magento/Framework/",
+            "Magento\\Setup\\": "setup/src/Magento/Setup/"
+        }
     },
     "autoload-dev": {
         "psr-4": {
-            "Magento\\Sniffs\\": "dev/tests/static/framework/Magento/Sniffs/",
-            "Magento\\Tools\\": "dev/tools/Magento/Tools/",
-            "Magento\\Tools\\Sanity\\": "dev/build/publication/sanity/Magento/Tools/Sanity/",
-            "Magento\\TestFramework\\Inspection\\": "dev/tests/static/framework/Magento/TestFramework/Inspection/",
-            "Magento\\TestFramework\\Utility\\": "dev/tests/static/framework/Magento/TestFramework/Utility/",
-            "Inviqa\\Acceptance\\": "features/bootstrap"
+            "Acme\\Test\\": "features/bootstrap/"
         }
+    },
+    "conflict": {
+        "gene/bluefoot": "*"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "magento-force": "override"
     },
     "repositories": [
         {
             "type": "composer",
-            "url": "https://repo.magento.com/"
+            "url": "https://mirror.mage-os.org/"
         }
     ],
-    "minimum-stability": "stable",
     "scripts": {
-        "fix-code": [
-            "phpcbf -p"
-        ],
-        "test": [
-            "@test-quality",
-            "@test-unit",
-            "@test-acceptance"
-        ],
-        "test-acceptance": [
-            "behat"
-        ],
-        "test-quality": [
-            "find src/ pub/ -type f \\( -name '*.phtml' -o -name '*.php' \\) | xargs -n 1 -P 8 -i php -l {} | grep -v 'No syntax errors detected' || echo 'OK'",
-            "phpcs -p",
-            "phpstan analyse",
-            "psalm",
-            "phpmd ./src text ./phpmd.xml"
-        ],
-        "test-unit": [
-            "phpspec run"
-        ]
+        "deptrac": "php -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/deptrac analyse --no-progress",
+        "phpstan": "phpstan analyse --no-progress --memory-limit=1G"
+    },
+    "scripts-descriptions": {
+        "deptrac": "Checks the layers of the module (Deptrac 3 prints deprecation notices on PHP 8.5, hidden here)",
+        "phpstan": "Static analysis of the module and the tests"
     }
 }

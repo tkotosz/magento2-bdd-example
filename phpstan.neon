@@ -1,8 +1,9 @@
+includes:
+    - vendor/bitexpert/phpstan-magento/extension.neon
+
 parameters:
-	level: max
-	paths:
-		- src
-	bootstrapFiles:
-		- tools/devtools-bootstrap.php
-	excludes_analyse:
-		- */src/**/registration.php
+    level: max
+    paths:
+        - app/code/Acme
+        - features/bootstrap
+        - behat.php
