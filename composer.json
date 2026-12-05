@@ -24,7 +24,9 @@
         "bitexpert/phpstan-magento": "^0.45",
         "deptrac/deptrac": "^3.0",
         "phpstan/phpstan": "^2.1",
-        "symfony/process": "^7.4"
+        "phpstan/phpstan-webmozart-assert": "^2.0",
+        "symfony/process": "^7.4",
+        "webmozart/assert": "^2.5"
     },
     "autoload": {
         "exclude-from-classmap": [
