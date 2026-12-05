@@ -1,0 +1,35 @@
+# The module's layers: the domain depends on nothing, the application only on the domain, and only the infrastructure
+# knows Magento. That's what lets the domain and application suites run without Magento's database.
+deptrac:
+  paths:
+    - app/code/Acme/StockIndicatorExport
+  layers:
+    - name: Domain
+      collectors:
+        - type: classLike
+          value: ^Acme\\StockIndicatorExport\\Domain\\.*
+    - name: Application
+      collectors:
+        - type: classLike
+          value: ^Acme\\StockIndicatorExport\\Application\\.*
+    - name: Infrastructure
+      collectors:
+        - type: classLike
+          value: ^Acme\\StockIndicatorExport\\Infrastructure\\.*
+    - name: Magento
+      collectors:
+        - type: classLike
+          value: ^Magento\\.*
+    - name: Symfony
+      collectors:
+        - type: classLike
+          value: ^Symfony\\.*
+  ruleset:
+    Domain: ~
+    Application:
+      - Domain
+    Infrastructure:
+      - Domain
+      - Application
+      - Magento
+      - Symfony

@@ -24,16 +24,16 @@ Feature: Stock Indicator Export
     - Stock Indicator Export Document Entry: A Product Sku - Stock Indicator pair describing the stock status of a product.
 
   Scenario: The stock indicator export can be run for a single product
-    Given the catalog contains a product with sku "INVIQA-001"
+    Given the catalog contains a product with sku "ACME-001"
     When the user runs the stock indicator export for this product
     Then a stock indicator export document is generated
-    And the document contains an entry for "INVIQA-001"
+    And the document contains an entry for "ACME-001"
     And the document does not have any further entries
 
   Scenario: The stock indicator export fails if the specified product missing from the Catalog
-    Given the catalog does not contain a product with sku "INVIQA-001"
-    When the user runs the stock indicator export for "INVIQA-001"
-    Then a product not found error for "INVIQA-001" is shown
+    Given the catalog does not contain a product with sku "ACME-001"
+    When the user runs the stock indicator export for "ACME-001"
+    Then a product not found error for "ACME-001" is shown
     And a stock indicator export document is not generated
 
   Scenario: Out of stock product gets a red stock indicator
@@ -68,34 +68,34 @@ Feature: Stock Indicator Export
   Scenario: The stock indicator export can be run for a list of products
     Given the catalog contains these products:
       | sku        |
-      | INVIQA-001 |
-      | INVIQA-002 |
-      | INVIQA-003 |
+      | ACME-001 |
+      | ACME-002 |
+      | ACME-003 |
     When the user runs the stock indicator export for these products:
       | sku        |
-      | INVIQA-001 |
-      | INVIQA-002 |
+      | ACME-001 |
+      | ACME-002 |
     Then a stock indicator export document is generated
-    And the document contains an entry for "INVIQA-001"
-    And the document contains an entry for "INVIQA-002"
+    And the document contains an entry for "ACME-001"
+    And the document contains an entry for "ACME-002"
     And the document does not have any further entries
 
   Scenario: The stock indicator export fails if one of the specified products missing from the Catalog
-    Given the catalog contains a product with sku "INVIQA-001"
-    And the catalog does not contain a product with sku "INVIQA-002"
+    Given the catalog contains a product with sku "ACME-001"
+    And the catalog does not contain a product with sku "ACME-002"
     When the user runs the stock indicator export for these products:
       | sku        |
-      | INVIQA-001 |
-      | INVIQA-002 |
-    Then a product not found error for "INVIQA-002" is shown
+      | ACME-001 |
+      | ACME-002 |
+    Then a product not found error for "ACME-002" is shown
     And a stock indicator export document is not generated
 
   Scenario: The stock indicator export can be run for the complete catalog
     Given the catalog contains only these products:
       | sku        |
-      | INVIQA-001 |
-      | INVIQA-002 |
-      | INVIQA-003 |
+      | ACME-001 |
+      | ACME-002 |
+      | ACME-003 |
     When the user runs the stock indicator export for the complete catalog
     Then a stock indicator export document is generated
     And the document contains exactly one entry for each product in the catalog

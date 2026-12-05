@@ -1,57 +1,45 @@
+# Local environment settings and secrets
+/.env
+/auth.json
+/caddy-root.crt
+/docker-compose.override.yml
 
-# Directories
+# IDE
+/.idea/
+/.vscode/
 
-/.idea
-/.my127ws
-/.docker-sync/
+# Magento files created by composer and bin/magento
 /app/etc/*
-/app/design/adminhtml/
+/app/design/adminhtml/Magento/
 /app/design/frontend/Magento/
 /bin/
 /dev/
-/generated*
+/generated/
 /lib/
 /phpserver/
 /pub/
 /setup/
-/tools/assets/
-/update/
 /var/
 /vendor/
-
-# Files
-
-/.dockerignore
-/.htaccess*
-/.php_cs*
-/.travis.yml
+/.htaccess
+/.htaccess.sample
+/.php-cs-fixer.dist.php
 /.user.ini
-/docker-compose.yml
-/docker-sync.yml
 /app/.htaccess
 /app/*.php
-/auth.json
 /auth.json.sample
 /CHANGELOG.md
-/CONTRIBUTING.md
 /COPYING.txt
 /Gruntfile.js.sample
 /grunt-config.json.sample
-/index.php
-/ISSUE_TEMPLATE.md
 /LICENSE.txt
 /LICENSE_AFL.txt
-/LICENSE_EE.txt
-/PULL_REQUEST_TEMPLATE.md
 /nginx.conf.sample
 /package.json.sample
-/php.ini.sample
-/README_EE.md
-/workspace.override.yml
-/env.sh
-/.deptrac.cache
+/SECURITY.md
 
-# Keep
-
+# Keep the Magento project configuration
 !/app/etc/config.php
-!/app/etc/InviqaNonComposerComponentRegistration.php
+
+# Deptrac's cache
+/.deptrac.cache

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Acme\StockIndicatorExport\Domain\Repository\ProductRepository"
+                type="Acme\StockIndicatorExport\Infrastructure\Repository\MagentoProductRepository"/>
+    <preference for="Acme\StockIndicatorExport\Domain\Repository\StockIndicatorExportDocumentRepository"
+                type="Acme\StockIndicatorExport\Infrastructure\Repository\CsvStockIndicatorExportDocumentRepository"/>
+
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="acme_stock_indicator_export" xsi:type="object">Acme\StockIndicatorExport\Infrastructure\Console\StockIndicatorExportCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
