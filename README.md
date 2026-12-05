@@ -75,10 +75,12 @@ keys are needed):
 ```bash
 git clone https://github.com/tkotosz/magento2-bdd-example.git
 cd magento2-bdd-example
+docker compose run --rm install
 docker compose up -d --wait
-docker compose exec console composer install
-docker compose run --rm --entrypoint scripts/install-magento install
 ```
+
+`docker compose run --rm install` runs docker-magento's installer: it installs the project's Composer packages, then
+installs Magento into the environment's database (developer mode, no two-factor authentication for the admin).
 
 The store is at https://magento.localhost/ (admin: `/admin`, user `admin`, password `admin123`). Other ports, or a
 host name, can be set in a `.env` file; see docker-magento's README, which also explains trusting the local HTTPS

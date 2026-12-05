@@ -67,14 +67,12 @@ jobs:
       - name: Let the containers write to the project
         run: sudo chown -R 1000:1000 "$GITHUB_WORKSPACE"
 
+      # docker-magento's installer: the project's Composer packages, then Magento into the environment's database
+      - name: Install Magento
+        run: docker compose run --rm install
+
       - name: Start the environment
         run: docker compose up -d --wait
-
-      - name: Install dependencies
-        run: docker compose exec -T console composer install --no-interaction --no-progress
-
-      - name: Install Magento
-        run: docker compose run --rm --entrypoint scripts/install-magento install
 
       - name: Integration suite
         run: docker compose exec -T console vendor/bin/behat --no-interaction --format=progress --suite=integration
