@@ -37,10 +37,10 @@ what makes it possible to test the domain and the application without Magento's 
 
 ## Four levels of testing
 
-The same feature file runs in four Behat suites ([behat.php](behat.php)). The steps are the same; only how a suite sets
-up the catalog and runs the export differs. Each suite has its own context in
-[features/bootstrap/StockIndicatorExport](features/bootstrap/StockIndicatorExport), all extending
-`StockIndicatorExportContext`, which has the steps.
+The same feature file runs in four Behat suites ([behat.php](behat.php)). Each suite has its own context in
+[features/bootstrap/StockIndicatorExport](features/bootstrap/StockIndicatorExport) (`DomainContext`,
+`ApplicationContext`, `IntegrationContext`, `EndToEndContext`), with its own definitions of the same steps: compare them
+to see what changes from one level to the next.
 
 | Suite | Runs | Magento | Database | Time |
 |---|---|---|---|---|
