@@ -41,7 +41,11 @@ jobs:
           restore-keys: composer-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress
+        # GitHub refuses a download now and then (HTTP 429), so a failed install is tried again;
+        # what was already downloaded is kept
+        run: |
+          install() { composer install --no-interaction --no-progress; }
+          install || { sleep 20; install; } || { sleep 60; install; }
 
       - name: PHPStan
         run: composer phpstan
